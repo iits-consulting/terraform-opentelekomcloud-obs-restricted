@@ -19,6 +19,24 @@ variable "enable_sse" {
   default     = true
 }
 
+variable "create_kms_key" {
+  type        = bool
+  description = "Create a KMS key for the bucket. Set to false and give kms_key_id to encrypt with an existing key. Has no effect if enable_sse is false. (default: true)"
+  default     = true
+}
+
+variable "kms_key_id" {
+  type        = string
+  description = "ID of an existing KMS key to encrypt the bucket with. Used when create_kms_key is false. Has no effect if enable_sse is false. (default: null)"
+  default     = null
+}
+
+variable "kms_key_project_id" {
+  type        = string
+  description = "ID of the project that holds kms_key_id, when it is not the provider's project. Needed for services that write from another project, e.g. LTS log transfers. (default: null)"
+  default     = null
+}
+
 variable "kms_key_rotation_interval" {
   # Has no effect if enable_sse is false.
   type        = number
