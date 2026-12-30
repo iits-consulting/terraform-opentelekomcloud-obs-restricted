@@ -78,7 +78,7 @@ resource "opentelekomcloud_identity_role_v3" "kms_access" {
   statement {
     effect = "Allow"
     resource = [
-      "KMS:*:*:KeyId:${opentelekomcloud_kms_key_v1.bucket_kms_key[0].id}"
+      "KMS:*:*:KeyId:${local.kms_key_id}"
     ]
     action = [
       "kms:cmk:generate",
@@ -92,7 +92,7 @@ resource "opentelekomcloud_identity_role_v3" "kms_access" {
 resource "opentelekomcloud_identity_role_assignment_v3" "kms_adm_to_obs_group" {
   count      = var.enable_sse ? 1 : 0
   group_id   = opentelekomcloud_identity_group_v3.obs_group.id
-  project_id = data.opentelekomcloud_identity_project_v3.current.id
+  project_id = coalesce(var.kms_key_project_id, data.opentelekomcloud_identity_project_v3.current.id)
   role_id    = opentelekomcloud_identity_role_v3.kms_access[0].id
   lifecycle {
     ignore_changes = [project_id]
