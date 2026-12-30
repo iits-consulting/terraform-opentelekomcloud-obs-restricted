@@ -14,3 +14,8 @@ output "bucket_secret_key" {
   description = "OBS bucket secret key for the created user. Can only access to the specific bucket and the specific KMS key used for bucket encryption."
   sensitive   = true
 }
+
+output "bucket_user_id" {
+  description = "ID of the IAM user of the bucket, e.g. as grantee of a KMS grant on a key in another project."
+  value       = opentelekomcloud_identity_user_v3.user.id
+}

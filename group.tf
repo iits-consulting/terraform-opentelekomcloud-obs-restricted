@@ -98,3 +98,14 @@ resource "opentelekomcloud_identity_role_assignment_v3" "kms_adm_to_obs_group" {
     ignore_changes = [project_id]
   }
 }
+
+# A key in another project: reading the encrypted objects also needs the role in the provider's project.
+resource "opentelekomcloud_identity_role_assignment_v3" "kms_adm_to_obs_group_region" {
+  count      = var.enable_sse && !var.create_kms_key ? 1 : 0
+  group_id   = opentelekomcloud_identity_group_v3.obs_group.id
+  project_id = data.opentelekomcloud_identity_project_v3.current.id
+  role_id    = opentelekomcloud_identity_role_v3.kms_access[0].id
+  lifecycle {
+    ignore_changes = [project_id]
+  }
+}
