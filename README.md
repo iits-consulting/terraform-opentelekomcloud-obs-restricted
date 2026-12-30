@@ -57,6 +57,7 @@ No modules.
 | [opentelekomcloud_identity_group_membership_v3.user_to_obsgroup](https://registry.terraform.io/providers/opentelekomcloud/opentelekomcloud/latest/docs/resources/identity_group_membership_v3) | resource |
 | [opentelekomcloud_identity_group_v3.obs_group](https://registry.terraform.io/providers/opentelekomcloud/opentelekomcloud/latest/docs/resources/identity_group_v3) | resource |
 | [opentelekomcloud_identity_role_assignment_v3.kms_adm_to_obs_group](https://registry.terraform.io/providers/opentelekomcloud/opentelekomcloud/latest/docs/resources/identity_role_assignment_v3) | resource |
+| [opentelekomcloud_identity_role_assignment_v3.kms_adm_to_obs_group_region](https://registry.terraform.io/providers/opentelekomcloud/opentelekomcloud/latest/docs/resources/identity_role_assignment_v3) | resource |
 | [opentelekomcloud_identity_role_assignment_v3.obs_role_to_obs_group](https://registry.terraform.io/providers/opentelekomcloud/opentelekomcloud/latest/docs/resources/identity_role_assignment_v3) | resource |
 | [opentelekomcloud_identity_role_v3.bucket_access](https://registry.terraform.io/providers/opentelekomcloud/opentelekomcloud/latest/docs/resources/identity_role_v3) | resource |
 | [opentelekomcloud_identity_role_v3.kms_access](https://registry.terraform.io/providers/opentelekomcloud/opentelekomcloud/latest/docs/resources/identity_role_v3) | resource |
@@ -90,4 +91,5 @@ No modules.
 | <a name="output_bucket_access_key"></a> [bucket\_access\_key](#output\_bucket\_access\_key) | OBS bucket access key for the created user. Can only access to the specific bucket and the specific KMS key used for bucket encryption. |
 | <a name="output_bucket_name"></a> [bucket\_name](#output\_bucket\_name) | OBS bucket name passthrough with dependency chain. |
 | <a name="output_bucket_secret_key"></a> [bucket\_secret\_key](#output\_bucket\_secret\_key) | OBS bucket secret key for the created user. Can only access to the specific bucket and the specific KMS key used for bucket encryption. |
+| <a name="output_bucket_user_id"></a> [bucket\_user\_id](#output\_bucket\_user\_id) | ID of the IAM user of the bucket, e.g. as grantee of a KMS grant on a key in another project. |
 <!-- END_TF_DOCS -->
